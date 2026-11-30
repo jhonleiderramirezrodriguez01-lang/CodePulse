@@ -1,17 +1,5 @@
 ﻿document.addEventListener("DOMContentLoaded", function () {
   const regForm = document.getElementById("registerForm");
-  const regRoleInput = document.getElementById("regRole");
-  const roleButtons = document.querySelectorAll(".role-option");
-
-  if (roleButtons.length) {
-    roleButtons.forEach(button => {
-      button.addEventListener("click", function () {
-        roleButtons.forEach(item => item.classList.remove("active"));
-        this.classList.add("active");
-        regRoleInput.value = this.dataset.role;
-      });
-    });
-  }
 
   if (!regForm) return;
 
@@ -20,7 +8,7 @@
     const name = document.getElementById("regNombre").value.trim();
     const email = document.getElementById("regEmail").value.trim();
     const password = document.getElementById("regPassword").value;
-    const role = regRoleInput.value;
+    const role = "cliente";
 
     if (!name) {
       alert("Por favor ingresa tu nombre completo.");
@@ -34,11 +22,6 @@
       alert("Por favor ingresa tu contraseña.");
       return;
     }
-    if (!role) {
-      alert("Selecciona un rol para continuar.");
-      return;
-    }
-
     const existingUser = findUserByEmail(email);
     if (existingUser) {
       alert("Ya existe una cuenta con ese correo.");
